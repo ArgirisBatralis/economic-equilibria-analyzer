@@ -174,6 +174,9 @@ function App() {
 )}
 
       {mainTab === "about" && <ProjectInfo language={language} />}
+      <footer className="app-footer">
+  <p>© 2026 Argiris Batralis. All rights reserved.</p>
+</footer>
     </main>
   );
 }
