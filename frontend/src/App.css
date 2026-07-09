@@ -465,3 +465,16 @@ canvas {
   margin: 0 auto;
   line-height: 1.8;
 }
+
+.app-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #5f6b76;
+  border-top: 1px solid #dfe5ea;
+}
+
+.app-footer p {
+  margin: 0.25rem 0;
+}
