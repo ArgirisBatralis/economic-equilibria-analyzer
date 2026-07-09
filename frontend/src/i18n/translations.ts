@@ -1,0 +1,56 @@
+export type Language = "en" | "el";
+
+export const translations = {
+  en: {
+    language: "Language",
+    english: "English",
+    greek: "Greek",
+    appTitle: "Computational Economics Equilibrium Analyzer",
+    appSubtitle:
+      "Interactive web application for the analysis and visualization of economic equilibria.",
+    modelSelection: "Model Selection",
+    overview: "Overview",
+    parameters: "Parameters",
+    results: "Results",
+    visualization: "Visualization",
+    export: "Export",
+    resetParameters: "Reset parameters",
+    exportCsv: "Export results to CSV",
+    exportPdf: "Export PDF",
+    calculating: "Calculating equilibrium...",
+    backendError:
+      "Backend connection error. Please make sure FastAPI is running.",
+    supplyDemand: "Supply–Demand Equilibrium",
+    cournot: "Cournot Duopoly",
+    solow: "Solow Growth Model",
+    islm: "IS–LM Model",
+    assumptions: "Assumptions",
+    comparativeStatics: "Comparative Statics",
+  },
+  el: {
+    language: "Γλώσσα",
+    english: "Αγγλικά",
+    greek: "Ελληνικά",
+    appTitle: "Αναλυτής Οικονομικών Ισορροπιών",
+    appSubtitle:
+      "Διαδραστική διαδικτυακή εφαρμογή για την ανάλυση και οπτικοποίηση οικονομικών ισορροπιών.",
+    modelSelection: "Επιλογή Μοντέλου",
+    overview: "Επισκόπηση",
+    parameters: "Παράμετροι",
+    results: "Αποτελέσματα",
+    visualization: "Οπτικοποίηση",
+    export: "Εξαγωγή",
+    resetParameters: "Επαναφορά παραμέτρων",
+    exportCsv: "Εξαγωγή αποτελεσμάτων σε CSV",
+    exportPdf: "Εξαγωγή PDF",
+    calculating: "Υπολογισμός ισορροπίας...",
+    backendError:
+      "Σφάλμα σύνδεσης με το backend. Βεβαιωθείτε ότι το FastAPI εκτελείται.",
+    supplyDemand: "Προσφορά–Ζήτηση",
+    cournot: "Δυοπώλιο Cournot",
+    solow: "Υπόδειγμα Μεγέθυνσης Solow",
+    islm: "Υπόδειγμα IS–LM",
+    assumptions: "Υποθέσεις",
+    comparativeStatics: "Συγκριτική Στατική Ανάλυση",
+  },
+};
