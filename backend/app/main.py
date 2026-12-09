@@ -1,7 +1,8 @@
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.schemas import SupplyDemandInput, CournotInput, SolowInput, ISLMInput
 from app.models.supply_demand import solve_supply_demand
@@ -14,17 +15,28 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
+allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    os.getenv("FRONTEND_URL", "")
-],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+]
+if os.getenv("FRONTEND_URL"):
+    allowed_origins.append(os.getenv("FRONTEND_URL").rstrip("/"))
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
+
+
+@app.exception_handler(ValueError)
+@app.exception_handler(ZeroDivisionError)
+@app.exception_handler(OverflowError)
+async def invalid_parameters_handler(request: Request, exc: Exception):
+    # Invalid maths becomes a clean 400 instead of a 500 server error.
+    return JSONResponse(status_code=400, content={"detail": "Invalid model parameters."})
 
 
 @app.get("/")

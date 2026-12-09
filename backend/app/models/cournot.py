@@ -14,7 +14,8 @@ def solve_cournot(a, b, c1, c2):
     profit1 = (price - c1) * q1
     profit2 = (price - c2) * q2
 
-    max_q = max(100, int(total_quantity * 2) + 10)
+    # Cap the chart range so extreme inputs cannot build a giant list.
+    max_q = min(max(100, int(total_quantity * 2) + 10), 1000)
 
     q_values = list(range(0, max_q + 1))
 
